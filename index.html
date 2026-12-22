@@ -1084,4 +1084,22 @@
         event.preventDefault(); installPromptEvent = event; installButton.hidden = false;
       });
       installButton?.addEventListener('click', async () => {
+        if (!installPromptEvent) return;      installButton?.addEventListener('click', async () => {
         if (!installPromptEvent) return;
+        await installPromptEvent.prompt();
+        await installPromptEvent.userChoice;
+        installPromptEvent = null;
+        installButton.hidden = true;
+      });
+      window.addEventListener('appinstalled', () => {
+        installPromptEvent = null;
+        if (installButton) installButton.hidden = true;
+      });
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(error => console.warn('App offline support could not start:', error));
+        });
+      }
+    </script>
+</body>
+</html>
