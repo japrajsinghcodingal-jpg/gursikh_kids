@@ -28,36 +28,7 @@
  .app-card{background:linear-gradient(145deg,#142b4b,#0d1b31);border:1px solid #d9ad4b55;border-radius:1.2rem;padding:1.1rem;box-shadow:0 12px 32px #0003}.app-card:focus-within,.app-card:hover{border-color:#f4c65e}.section-panel{box-shadow:0 14px 36px #0002}.nav-btn{transition:background .18s ease,color .18s ease}.media-card{min-width:0}.media-card[hidden]{display:none!important}#wordsearch-grid button{min-width:0;touch-action:manipulation}@media(max-width:640px){header>div{gap:.65rem}.section-panel{border-radius:1rem}.game-container{min-height:440px}.nav-btn{flex-shrink:0}}
 </style>
 
-<style id="botanical-redesign">
-:root{--garden-ink:#304438;--garden-green:#536d58;--garden-sage:#a9b99d;--garden-cream:#fffaf0;--garden-paper:#fffdf7;--garden-pink:#e9a9a1;--garden-gold:#c99b45;--garden-line:#d9dfce}
-html{background:var(--garden-cream)!important;scroll-behavior:smooth}
-body{color:var(--garden-ink)!important;background:radial-gradient(ellipse at 12% 8%,#f6e7dc 0,transparent 31rem),radial-gradient(ellipse at 88% 72%,#e6eddf 0,transparent 34rem),var(--garden-cream)!important;font-family:'Poppins',sans-serif!important}
-body::before,body::after{content:"";position:fixed;width:clamp(105px,17vw,220px);height:clamp(105px,17vw,220px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%237b9473' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M8 212Q50 165 64 112T144 8M28 190Q84 170 110 128M56 145Q34 118 26 91M85 98Q120 92 146 62M112 55Q95 32 94 14'/%3E%3C/g%3E%3Cg fill='%23a8b99b'%3E%3Cellipse cx='42' cy='168' rx='10' ry='22' transform='rotate(-48 42 168)'/%3E%3Cellipse cx='76' cy='145' rx='10' ry='22' transform='rotate(55 76 145)'/%3E%3Cellipse cx='34' cy='111' rx='9' ry='20' transform='rotate(-35 34 111)'/%3E%3Cellipse cx='111' cy='91' rx='10' ry='22' transform='rotate(55 111 91)'/%3E%3Cellipse cx='130' cy='38' rx='9' ry='20' transform='rotate(45 130 38)'/%3E%3C/g%3E%3Cg fill='%23e9a9a1' stroke='%23fff8ed' stroke-width='2'%3E%3Ccircle cx='26' cy='77' r='9'/%3E%3Ccircle cx='42' cy='77' r='9'/%3E%3Ccircle cx='34' cy='63' r='9'/%3E%3Ccircle cx='34' cy='91' r='9'/%3E%3Ccircle cx='34' cy='77' r='5' fill='%23e4b95d'/%3E%3Ccircle cx='143' cy='53' r='9'/%3E%3Ccircle cx='159' cy='53' r='9'/%3E%3Ccircle cx='151' cy='39' r='9'/%3E%3Ccircle cx='151' cy='67' r='9'/%3E%3Ccircle cx='151' cy='53' r='5' fill='%23e4b95d'/%3E%3C/g%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;pointer-events:none;z-index:30;opacity:.72}
-body::before{top:0;left:0}body::after{right:0;bottom:0;transform:rotate(180deg)}
-header{background:rgba(255,253,247,.94)!important;color:var(--garden-ink)!important;border-bottom:1px solid var(--garden-line)!important;box-shadow:0 5px 24px #52634b12!important;backdrop-filter:blur(14px)}
-header h1,header .text-white{color:var(--garden-ink)!important}header .text-amber-300,header .text-amber-400{color:var(--garden-green)!important}
-main{position:relative;z-index:1}
-.section-panel,.app-card,.bg-slate-900,.bg-slate-950,.bg-slate-800{background:rgba(255,253,247,.94)!important;color:var(--garden-ink)!important;border:1px solid var(--garden-line)!important;box-shadow:0 12px 34px #536d5812!important}
-.section-panel{border-radius:1.65rem!important;padding:clamp(1.15rem,3vw,2.1rem)!important}
-.section-heading,.eyebrow{color:var(--garden-green)!important}h1,h2,h3,h4{color:var(--garden-ink)}
-p,.text-slate-200,.text-slate-300,.text-slate-400,.text-gray-300{color:#657365!important}.text-amber-300,.text-amber-400{color:#a77a2d!important}
-.nav-btn{color:var(--garden-green)!important;background:#f4f3e9!important;border:1px solid transparent!important;border-radius:999px!important;padding:.65rem 1rem!important;box-shadow:none!important}
-.nav-btn[aria-selected="true"]{background:var(--garden-green)!important;color:#fffdf7!important;border-color:var(--garden-green)!important}
-button:not(.nav-btn):not(.letter-btn){border-radius:999px!important;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-button:not(.nav-btn):hover{transform:translateY(-1px);box-shadow:0 5px 14px #536d5820}
-.bg-amber-500,.bg-yellow-500,.bg-amber-400{background:var(--garden-gold)!important;color:#fffdf7!important}
-.bg-blue-900,.bg-blue-950,.bg-slate-800,.bg-slate-700{background:#e9eee4!important;color:var(--garden-ink)!important}
-input,textarea,select{background:#fffdf7!important;color:var(--garden-ink)!important;border:1px solid #cbd5c3!important;border-radius:1rem!important}
-input::placeholder,textarea::placeholder{color:#899487!important}
-.letter-btn{background:#edf1e8!important;color:var(--garden-green)!important;border:1px solid #cbd8c4!important}.letter-btn:hover,.letter-btn:focus{background:var(--garden-green)!important;color:white!important}
-a{color:var(--garden-green)}a:hover{color:#a77a2d}
-footer{background:#e9eee4!important;color:var(--garden-ink)!important;border-top:1px solid var(--garden-line)!important}footer p,footer a{color:var(--garden-ink)!important}
-#ai-chat-history .bg-slate-950{background:#f0f3eb!important}#ai-chat-history .bg-blue-900{background:#dfe9dc!important}#ai-chat-history .text-slate-200{color:var(--garden-ink)!important}
-#wordsearch-grid button{background:#edf1e8!important;color:var(--garden-ink)!important;border-color:#cbd8c4!important}#wordsearch-grid button:focus-visible{outline-color:var(--garden-green)!important}
-:focus-visible{outline-color:var(--garden-green)!important}
-@media(max-width:640px){body::before,body::after{width:105px;height:105px;opacity:.5}header{padding-top:env(safe-area-inset-top)}.nav-btn{font-size:.72rem!important;padding:.55rem .8rem!important}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
 
@@ -797,7 +768,7 @@ footer{background:#e9eee4!important;color:var(--garden-ink)!important;border-top
                     method: 'GET', mode: 'cors', cache: 'no-store',
                     headers: { 'Accept': 'application/json' }, signal: controller.signal
                 });
-                if (!response.ok) throw new Error(`BaniDB returned HTTP ${response.status} for ${path}`);
+                if (!response.ok) { const detail = await response.text().catch(() => ''); throw new Error(`BaniDB returned HTTP ${response.status} for ${path}${detail ? ` — ${detail.slice(0,180)}` : ''}`); }
                 return await response.json();
             } catch (error) {
                 if (error.name === 'AbortError') throw new Error('BaniDB request timed out after 15 seconds');
@@ -805,7 +776,19 @@ footer{background:#e9eee4!important;color:var(--garden-ink)!important;border-top
                 throw error;
             } finally { clearTimeout(timeout); }
         };
-        const getVerses = data => Array.isArray(data?.verses) ? data.verses : (Array.isArray(data?.bani?.verses) ? data.bani.verses : (Array.isArray(data?.hukam) ? data.hukam.flatMap(x => x?.verses || []) : []));
+        const getVerses = data => {
+            // Accept the common BaniDB v2 response envelopes without assuming
+            // that every endpoint wraps its result in exactly the same way.
+            const candidates = [
+                data?.verses, data?.bani?.verses, data?.data?.verses,
+                data?.data?.bani?.verses, data?.shabad?.verses,
+                data?.hukam?.verses
+            ];
+            for (const candidate of candidates) if (Array.isArray(candidate)) return candidate;
+            if (Array.isArray(data?.hukam)) return data.hukam.flatMap(x => Array.isArray(x?.verses) ? x.verses : []);
+            if (Array.isArray(data?.data)) return data.data.flatMap(x => Array.isArray(x?.verses) ? x.verses : []);
+            return [];
+        };
         // BaniDB v2 verse objects are sometimes wrapped as item.verse.verse.
         // Read the nested structure first, while retaining compatibility with flatter responses.
         const verseLayers = v => [v?.verse?.verse, v?.verse, v].filter(Boolean);
@@ -845,7 +828,7 @@ footer{background:#e9eee4!important;color:var(--garden-ink)!important;border-top
         async function initGurbaniLibrary() {
             try {
                 const data = await apiGet('/banis');
-                const rawCatalog = data?.banis || data?.data || data || {};
+                const rawCatalog = data?.banis || data?.data?.banis || data?.data || data || {};
                 baniCatalog = Array.isArray(rawCatalog)
                     ? Object.fromEntries(rawCatalog.map((item, index) => [String(item.id ?? item.baniId ?? item.bani_id ?? item.token ?? index), item]))
                     : rawCatalog;
@@ -862,7 +845,7 @@ footer{background:#e9eee4!important;color:var(--garden-ink)!important;border-top
                 if (entries.length) await loadLearnerBani();
             } catch (error) {
                 const localFile = location.protocol === 'file:';
-                const msg = `${error.message || 'Could not connect to BaniDB.'}${localFile ? ' You opened this page as a local file (file://). Upload it to a web host such as GitHub Pages or Netlify, then open its https:// address; browsers can block API requests from local files.' : ' Check your internet connection or try again later.'} No API key is required.`;
+                const msg = `Gurbani library connection failed: ${error.message || 'Unknown error.'}${localFile ? ' This page is open as a local file. Open the published HTTPS website instead.' : ' If the error mentions 401 or 403, the API may require authentication; if it mentions 429, the service has rate-limited requests.'} The site has not loaded any substitute or invented Gurbani.`;
                 document.getElementById('learner-status').textContent = msg;
                 document.getElementById('bani-text-body').textContent = msg;
                 console.error(error);
@@ -935,7 +918,7 @@ footer{background:#e9eee4!important;color:var(--garden-ink)!important;border-top
                 document.querySelectorAll('.bani-btn').forEach(b => b.classList.remove('ring-2','ring-amber-400'));
                 const btn = [...document.querySelectorAll('.bani-btn')].find(b => b.textContent === (baniCatalog[id]?.gurmukhiUni || baniCatalog[id]?.gurmukhi || baniCatalog[id]?.info?.unicode || baniCatalog[id]?.info?.english || baniCatalog[id]?.transliterations?.english));
                 if (btn) btn.classList.add('ring-2','ring-amber-400');
-            } catch (error) { body.textContent = 'Unable to load this Bani right now. Please try again.'; console.error(error); }
+            } catch (error) { body.textContent = `This Bani could not be loaded: ${error.message || 'Unknown BaniDB error.'}`; console.error('BaniDB Bani detail error:', error); }
         }
 
         async function loadLearnerBani() {
@@ -948,7 +931,7 @@ footer{background:#e9eee4!important;color:var(--garden-ink)!important;border-top
                 document.getElementById('learner-title').textContent = data.info?.unicode || baniCatalog[id]?.gurmukhiUni || 'Gurbani practice';
                 document.getElementById('learner-status').textContent = `${learnerVerses.length} lines loaded. Move through them at your own pace.`;
                 renderLearnerVerse();
-            } catch (error) { document.getElementById('learner-status').textContent = 'Could not load this Bani. Please try again.'; console.error(error); }
+            } catch (error) { document.getElementById('learner-status').textContent = `Could not load this Bani: ${error.message || 'Unknown BaniDB error.'}`; console.error('BaniDB learner error:', error); }
         }
 
         function renderLearnerVerse() {
