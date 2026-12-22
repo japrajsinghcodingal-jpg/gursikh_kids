@@ -1,7 +1,14 @@
 {
-  "id":"./","name":"GurSikh Kids","short_name":"GurSikh Kids",
-  "description":"Explore Gurbani, Sikh history, learning, puzzles and seva.",
-  "start_url":"./#home","scope":"./","display":"standalone","orientation":"any",
-  "background_color":"#07162f","theme_color":"#07162f","categories":["education","kids"],
-  "icons":[{"src":"icons/gursikh.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "id": "./",
+  "name": "GurSikh Kids",
+  "short_name": "GurSikh Kids",
+  "description": "Explore Gurbani, Sikh history, puzzles and seva.",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07162f",
+  "theme_color": "#07162f",
+  "categories": ["education", "kids"],
+  "icons": [{"src": "icons/gursikh.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
 }
