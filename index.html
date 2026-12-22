@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GurSikh Kids - Gurbani Learner, Daily Hukamnama & Games</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#07162f">
+    <meta name="description" content="A respectful, child-friendly space to explore Gurbani, Sikh history, learning and seva.">
+    <meta name="application-name" content="GurSikh Kids">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GurSikh Kids">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/gursikh.svg">
+    
+    <title>GurSikh Kids — Learn, Explore & Do Seva</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- Three.js for 3D Game -->
@@ -15,7 +24,7 @@
         .gurmukhi { font-family: 'Noto Sans Gurmukhi', sans-serif; }
     </style>
 <style>
-:root{--gold:#f4c65e;--ink:#07162f}*{scroll-behavior:smooth}body{font-size:16px}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#07162f;padding:10px;z-index:100}.skip-link:focus{left:8px}.nav-btn{padding:.55rem .8rem;border-radius:.7rem;font-size:.83rem;font-weight:700;white-space:nowrap;color:#fde7a2}.nav-btn[aria-selected="true"]{background:#f4c65e;color:#07162f}.nav-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}.section-panel{background:#0f1d35;border:1px solid #9a762f66;border-radius:1.4rem;padding:clamp(1rem,3vw,2rem)}.section-heading{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;color:#f4c65e}.eyebrow{color:#f4c65e;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800}.letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px;margin-top:1rem}.letter-btn{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.7rem;background:#172b4b;border:1px solid #d9ad4b66;border-radius:12px;padding:10px;color:#fff}.letter-btn:hover,.letter-btn:focus{background:#f4c65e;color:#07162f}.letter-detail,.info-tile,.media-card{background:#142642;border:1px solid #d9ad4b55;border-radius:14px;padding:1rem}.letter-detail{margin-top:1rem;min-height:80px}.info-tile{display:flex;flex-direction:column;gap:.4rem}.info-tile b{font-size:2rem;color:#f4c65e}.info-tile span{font-size:.8rem;color:#cbd5e1}.timeline{border-left:2px solid #d9ad4b;padding-left:1rem;display:grid;gap:.7rem}.timeline details{background:#142642;padding:1rem;border-radius:12px}.timeline summary,details summary{cursor:pointer;color:#f4c65e;font-weight:700}.timeline p,details p{color:#cbd5e1;margin-top:.6rem}.media-filter{background:#1d3557;color:#ffe5a0;padding:.5rem .9rem;border-radius:999px;font-weight:700}.media-filter:focus,.media-filter:hover{background:#f4c65e;color:#07162f}.media-link{display:inline-block;color:#f4c65e;font-weight:700;text-decoration:underline}.large-text{font-size:1.18rem}.night-mode{filter:brightness(.78)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+:root{--gold:#f4c65e;--ink:#07162f}*{scroll-behavior:smooth}body{font-size:16px;padding-bottom:env(safe-area-inset-bottom)}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#07162f;padding:10px;z-index:100}.skip-link:focus{left:8px}.nav-btn{padding:.55rem .8rem;border-radius:.7rem;font-size:.83rem;font-weight:700;white-space:nowrap;color:#fde7a2}.nav-btn[aria-selected="true"]{background:#f4c65e;color:#07162f}.nav-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}.section-panel{background:#0f1d35;border:1px solid #9a762f66;border-radius:1.4rem;padding:clamp(1rem,3vw,2rem)}.section-heading{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;color:#f4c65e}.eyebrow{color:#f4c65e;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800}.letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px;margin-top:1rem}.letter-btn{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.7rem;background:#172b4b;border:1px solid #d9ad4b66;border-radius:12px;padding:10px;color:#fff}.letter-btn:hover,.letter-btn:focus{background:#f4c65e;color:#07162f}.letter-detail,.info-tile,.media-card{background:#142642;border:1px solid #d9ad4b55;border-radius:14px;padding:1rem}.letter-detail{margin-top:1rem;min-height:80px}.info-tile{display:flex;flex-direction:column;gap:.4rem}.info-tile b{font-size:2rem;color:#f4c65e}.info-tile span{font-size:.8rem;color:#cbd5e1}.timeline{border-left:2px solid #d9ad4b;padding-left:1rem;display:grid;gap:.7rem}.timeline details{background:#142642;padding:1rem;border-radius:12px}.timeline summary,details summary{cursor:pointer;color:#f4c65e;font-weight:700}.timeline p,details p{color:#cbd5e1;margin-top:.6rem}.media-filter{background:#1d3557;color:#ffe5a0;padding:.5rem .9rem;border-radius:999px;font-weight:700}.media-filter:focus,.media-filter:hover{background:#f4c65e;color:#07162f}.media-link{display:inline-block;color:#f4c65e;font-weight:700;text-decoration:underline}.large-text{font-size:1.18rem}.night-mode{filter:brightness(.78)}@media(max-width:640px){header nav{width:100%;order:3;padding-bottom:calc(.35rem + env(safe-area-inset-bottom));scrollbar-width:thin}.nav-btn{font-size:.76rem;padding:.55rem .7rem}main{padding-left:.75rem!important;padding-right:.75rem!important}.game-container{max-width:100%;overflow:hidden}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 
 </head>
@@ -44,7 +53,6 @@
                 <button role="tab" aria-selected="false" aria-controls="tab-learner" onclick="switchTab('learner')" id="nav-learner" class="nav-btn">Learn Sikhi</button>
                 <button role="tab" aria-selected="false" aria-controls="tab-gutka" onclick="switchTab('gutka')" id="nav-gutka" class="nav-btn">Gurbani Library</button>
                 <button role="tab" aria-selected="false" aria-controls="tab-hukam" onclick="switchTab('hukam')" id="nav-hukam" class="nav-btn">Daily Hukamnama</button>
-                <button role="tab" aria-selected="false" aria-controls="tab-gurmukhi" onclick="switchTab('gurmukhi')" id="nav-gurmukhi" class="nav-btn">Gurmukhi</button>
                 <button role="tab" aria-selected="false" aria-controls="tab-games" onclick="switchTab('games')" id="nav-games" class="nav-btn">Puzzles & Quizzes</button>
                 <button role="tab" aria-selected="false" aria-controls="tab-history" onclick="switchTab('history')" id="nav-history" class="nav-btn">Sikh History</button>
                 <button role="tab" aria-selected="false" aria-controls="tab-media" onclick="switchTab('media')" id="nav-media" class="nav-btn">Media & Book</button>
@@ -52,6 +60,7 @@
                 <button role="tab" aria-selected="false" aria-controls="tab-values" onclick="switchTab('values')" id="nav-values" class="nav-btn">Values / About</button>
             </nav>
 
+            <button id="install-app" hidden class="bg-amber-500 text-blue-950 font-extrabold rounded-xl px-3 py-2 text-sm" type="button">Install app</button>
             <div class="flex items-center gap-2 bg-blue-900/80 px-3 py-1.5 rounded-full border border-amber-500/40">
                 <span class="text-amber-400 text-lg">⭐</span>
                 <span id="star-count" class="font-extrabold text-amber-300">150</span>
@@ -69,7 +78,7 @@
                     <span class="bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-amber-500/30">Sat Sri Akal! 🙏</span>
                     <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">Welcome to <span class="text-amber-400">GurSikh Kids</span></h2>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Explore Gurbani through our digital Sundar Gutka, play arcade games with desktop controls, listen to Web Audio chanting, and chat with Seva AI!
+                        Explore Gurbani through our digital Sundar Gutka, play arcade games with desktop controls, explore Gurbani, Sikh history, puzzles and seva, and learn at your own pace!
                     </p>
                     <div class="flex flex-wrap gap-4 pt-2">
                         <button onclick="switchTab('games')" class="bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold px-6 py-3 rounded-xl shadow-lg cursor-pointer">Play Games 🎮</button>
@@ -181,7 +190,7 @@
             <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
                     <div>
-                        <h2 class="text-2xl font-bold text-amber-300">Sundar Gutka & Chanting Simulator</h2>
+                        <h2 class="text-2xl font-bold text-amber-300">Sundar Gutka & Gurbani Reading</h2>
                         <p class="text-slate-400 text-sm">Read available complete Bani entries from the digital source, with Roman transliteration and English translations where supplied. Check paath against your printed Gutka.</p>
                     </div>
                     <div class="flex items-center gap-2">
@@ -193,22 +202,6 @@
                         </select>
                     </div>
                 </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-blue-950/60 p-4 rounded-xl border border-amber-500/30">
-                    <div class="flex items-center gap-3">
-                        <span class="text-2xl">📿</span>
-                        <div>
-                            <h4 class="text-sm font-bold text-amber-300">Web Audio Chanting & Voice Player</h4>
-                            <p class="text-xs text-slate-400">Play background Tanpura drone or read Bani aloud.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="toggleTanpuraDrone()" id="drone-btn" class="bg-blue-900 hover:bg-blue-800 text-amber-300 font-bold px-4 py-2 rounded-xl text-xs border border-amber-500/40 transition-all cursor-pointer">🎵 Toggle Drone</button>
-                        <button onclick="reciteCurrentBani()" class="bg-amber-500 hover:bg-amber-400 text-blue-950 font-bold px-4 py-2 rounded-xl text-xs transition-all cursor-pointer">🔊 Recite Aloud</button>
-                        <button onclick="stopRecitation()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-3 py-2 rounded-xl text-xs cursor-pointer">⏹ Stop</button>
-                    </div>
-                </div>
-
                 <div id="edition-note" class="bg-blue-950/60 border border-amber-500/20 rounded-xl p-4 text-sm text-slate-300">SGPC study view: available Gurbani entries are retrieved from BaniDB. The public feed is not an official SGPC-edition filter; verify paath against the printed SGPC Gutka.</div>
                 <div id="budha-reading-list" class="hidden bg-slate-950 border border-amber-500/20 rounded-xl p-4 space-y-3">
                     <h3 class="font-bold text-amber-300">Budha Dal Nitnem Gutka Sahib</h3>
@@ -245,7 +238,7 @@
         <section id="tab-learner" class="hidden space-y-6">
             <div class="bg-slate-900 border border-amber-500/30 p-6 rounded-2xl shadow-xl space-y-5">
                 <div><h2 class="text-2xl font-bold text-amber-300">Gurbani Learner</h2>
-                <p class="text-slate-300 text-sm">Learn one line at a time: read the original, practise the pronunciation, understand the meaning and reflect.</p></div>
+                <p class="text-slate-300 text-sm">Learn one line at a time: read the original, read the original, explore its transliteration and meaning, and reflect.</p></div>
                 <div class="flex flex-wrap gap-3 items-center">
                     <label class="text-xs text-amber-200 font-bold" for="learner-edition">Gutka edition</label>
                     <select id="learner-edition" onchange="changeEdition(this.value)" class="bg-blue-950 border border-amber-500/40 text-amber-200 rounded-xl px-3 py-2 text-sm"><option value="sgpc">SGPC study view · BaniDB text</option><option value="tarna">Nihang Tarna Dal study view</option><option value="budha">Budha Dal Nitnem Gutka · reference view</option></select>
@@ -261,7 +254,7 @@
                     <div><p class="text-xs uppercase tracking-wide text-amber-400 font-bold mb-1">Roman transliteration</p><p id="learner-translit" class="text-lg text-slate-200">Bani Guru Guru Hai Bani</p></div>
                     <div><p class="text-xs uppercase tracking-wide text-amber-400 font-bold mb-1">Meaning / translation</p><p id="learner-meaning" class="text-slate-200">The Word, the Bani is Guru, and the Guru is the Bani.</p></div>
                     <div class="border-t border-slate-800 pt-3"><p class="text-xs uppercase tracking-wide text-amber-400 font-bold mb-1">Think about it</p><p id="learner-reflection" class="text-slate-300">How can you put this teaching into practice today?</p></div>
-                    <div class="flex flex-wrap gap-2"><button onclick="speakLearnerLine()" class="bg-blue-800 text-amber-200 px-3 py-2 rounded-lg text-sm font-bold">🔊 Hear line</button><button onclick="revealPracticeMeaning()" class="bg-slate-800 text-amber-200 px-3 py-2 rounded-lg text-sm font-bold">Focus meaning</button></div>
+                    <div class="flex flex-wrap gap-2"><button onclick="revealPracticeMeaning()" class="bg-slate-800 text-amber-200 px-3 py-2 rounded-lg text-sm font-bold">Focus meaning</button></div>
                 </div>
                 <p class="text-xs text-slate-500">Scripture, transliteration and available translations are retrieved from BaniDB (Khalis Foundation). Translations are learning aids; consult trusted steek and teachers for deeper understanding.</p>
             </div>
@@ -315,10 +308,6 @@
                 </div>
             </div>
         </section>
-
-        <section id="tab-gurmukhi" class="hidden space-y-6" role="tabpanel" aria-labelledby="nav-gurmukhi">
-          <div class="section-panel"><p class="eyebrow">Learn the script</p><h2 class="section-heading">Gurmukhi Painti & Laga Matra</h2><p class="text-slate-300">Select a letter to explore its name, sound and an example.</p><div id="letter-grid" class="letter-grid" aria-label="Gurmukhi letters"></div><div id="letter-detail" class="letter-detail" aria-live="polite">Choose a letter above.</div><h3 class="text-xl font-bold text-amber-300 mt-6">Laga Matra</h3><div class="grid grid-cols-2 sm:grid-cols-4 gap-3"><div class="info-tile"><b class="gurmukhi">ਕਿ</b><span>ਸਿਹਾਰੀ · sihari</span></div><div class="info-tile"><b class="gurmukhi">ਕੀ</b><span>ਬਿਹਾਰੀ · bihari</span></div><div class="info-tile"><b class="gurmukhi">ਕੁ</b><span>ਔਂਕੜ · aunkar</span></div><div class="info-tile"><b class="gurmukhi">ਕੂ</b><span>ਦੁਲੈਂਕੜ · dulankar</span></div><div class="info-tile"><b class="gurmukhi">ਕੇ</b><span>ਲਾਂ · laan</span></div><div class="info-tile"><b class="gurmukhi">ਕੈ</b><span>ਦੁਲਾਵਾਂ · dulavan</span></div><div class="info-tile"><b class="gurmukhi">ਕੋ</b><span>ਹੋੜਾ · hora</span></div><div class="info-tile"><b class="gurmukhi">ਕੌ</b><span>ਕਨੌੜਾ · kanaura</span></div></div></div>
-        </section>
         <section id="tab-history" class="hidden space-y-6" role="tabpanel" aria-labelledby="nav-history"><div class="section-panel"><p class="eyebrow">Our heritage</p><h2 class="section-heading">Sikh History Timeline</h2><div class="timeline"><details><summary>Guru Nanak Dev Ji</summary><p>Founder of the Sikh faith; taught Naam, honest living and sharing with others.</p></details><details><summary>Guru Angad Dev Ji</summary><p>Developed and promoted the Gurmukhi script.</p></details><details><summary>Guru Amar Das Ji</summary><p>Strengthened the institutions of sangat and pangat.</p></details><details><summary>Guru Ram Das Ji</summary><p>Founded the city of Ramdaspur, later known as Amritsar.</p></details><details><summary>Guru Arjan Dev Ji</summary><p>Compiled the Adi Granth and contributed to the building of Harmandir Sahib.</p></details><details><summary>Guru Hargobind Sahib Ji</summary><p>Established the principle of Miri-Piri.</p></details><details><summary>Guru Har Rai Ji</summary><p>Remembered for compassion and care for nature.</p></details><details><summary>Guru Har Krishan Ji</summary><p>Remembered for selfless service during illness in Delhi.</p></details><details><summary>Guru Tegh Bahadur Ji</summary><p>Sacrificed his life defending freedom of conscience.</p></details><details><summary>Guru Gobind Singh Ji</summary><p>Established the Khalsa in 1699 and bestowed Guruship on Sri Guru Granth Sahib Ji.</p></details><details><summary>Sri Guru Granth Sahib Ji Maharaj</summary><p>In 1708, Guru Gobind Singh Ji bestowed the eternal Guruship upon Sri Guru Granth Sahib Ji Maharaj.</p></details></div><h3 class="text-2xl font-bold text-amber-300 mt-8">The Four Sahibzade</h3><div class="grid sm:grid-cols-2 gap-3"><details class="info-tile"><summary class="font-bold">Baba Ajit Singh Ji</summary><p class="mt-2">The eldest Sahibzada; attained martyrdom at Chamkaur Sahib.</p></details><details class="info-tile"><summary class="font-bold">Baba Jujhar Singh Ji</summary><p class="mt-2">The second Sahibzada; attained martyrdom at Chamkaur Sahib.</p></details><details class="info-tile"><summary class="font-bold">Baba Zorawar Singh Ji</summary><p class="mt-2">The third Sahibzada; attained martyrdom at Sirhind.</p></details><details class="info-tile"><summary class="font-bold">Baba Fateh Singh Ji</summary><p class="mt-2">The youngest Sahibzada; attained martyrdom at Sirhind.</p></details></div></div></section>
         <section id="tab-values" class="hidden space-y-6" role="tabpanel" aria-labelledby="nav-values"><div class="section-panel"><p class="eyebrow">Live by Sikh values</p><h2 class="section-heading">Daily Seva Challenge</h2><p class="text-slate-300">Choose a small act of kindness to practise today.</p><label class="flex gap-3 items-center mt-4 text-white"><input id="seva-done" type="checkbox" class="w-5 h-5 accent-amber-400"> I completed today's kindness challenge.</label><p id="seva-status" class="text-sm text-amber-300 mt-2" aria-live="polite"></p><div class="info-tile mt-5"><h3 class="font-bold text-amber-300">Parents & Teachers</h3><p class="text-sm text-slate-300 mt-2">Please support children when using online media. External websites may have their own content, privacy rules and age requirements. Do not share personal information online.</p></div><h3 class="text-xl font-bold text-amber-300 mt-6">About GurSikh Kids</h3><p class="text-slate-300">GurSikh Kids is a learning space created to help children explore Gurbani, Gurmukhi, Sikh history and the values of Sikhi in an engaging and respectful way.</p></div></section>
 
@@ -344,7 +333,7 @@
             try { localStorage.setItem(STAR_STORAGE_KEY, String(stars)); } catch (error) { console.warn('Could not save stars:', error); }
         }
 
-        const TAB_IDS = ['home','learner','gutka','hukam','gurmukhi','games','history','media','ai','values'];
+        const TAB_IDS = ['home','learner','gutka','hukam','games','history','media','ai','values'];
         function switchTab(tabId, updateHash=true) {
             if (!TAB_IDS.includes(tabId)) tabId='home';
             TAB_IDS.forEach(t => {
@@ -356,9 +345,7 @@
             window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
         }
         function filterMedia(kind){document.querySelectorAll('[data-media]').forEach(card=>card.hidden=kind!=='all'&&card.dataset.media!==kind)}
-        const painti=[['ੳ','ura','u','ਉੜਾ'],['ਅ','aira','a','ਅਨਾਰ'],['ੲ','iri','i','ਇੱਟ'],['ਸ','sassa','s','ਸੂਰਜ'],['ਹ','haha','h','ਹਾਥੀ'],['ਕ','kakka','k','ਕਮਲ'],['ਖ','khakha','kh','ਖਰਗੋਸ਼'],['ਗ','gagga','g','ਗਾਂ'],['ਘ','ghagha','gh','ਘਰ'],['ਙ','nganga','ng','ਙ'],['ਚ','chacha','ch','ਚੰਨ'],['ਛ','chhachha','chh','ਛਤਰੀ'],['ਜ','jajja','j','ਜਹਾਜ਼'],['ਝ','jhajha','jh','ਝੰਡਾ'],['ਞ','nyanya','ny','ਞ'],['ਟ','tainka','ṭ','ਟਮਾਟਰ'],['ਠ','thattha','ṭh','ਠੰਢ'],['ਡ','dadda','ḍ','ਡੱਬਾ'],['ਢ','dhadha','ḍh','ਢੋਲ'],['ਣ','nanna','ṇ','ਣ'],['ਤ','tatta','t','ਤਾਰਾ'],['ਥ','thatha','th','ਥਾਲੀ'],['ਦ','dadda','d','ਦਰਵਾਜ਼ਾ'],['ਧ','dhadha','dh','ਧਨ'],['ਨ','nanna','n','ਨਲ'],['ਪ','pappa','p','ਪਤੰਗ'],['ਫ','phapha','ph','ਫੁੱਲ'],['ਬ','baba','b','ਬਤਖ'],['ਭ','bhabha','bh','ਭਾਲੂ'],['ਮ','mamma','m','ਮੱਛੀ'],['ਯ','yayya','y','ਯੋਗ'],['ਰ','rara','r','ਰਥ'],['ਲ','lala','l','ਲੱਡੂ'],['ਵ','vava','v','ਵਾਹਿਗੁਰੂ'],['ੜ','ṛaṛa','ṛ','ਪਹਾੜ']];
-        function buildPainti(){const grid=document.getElementById('letter-grid');if(!grid)return;grid.innerHTML='';painti.forEach(([ch,name,sound,example])=>{const b=document.createElement('button');b.className='letter-btn';b.textContent=ch;b.setAttribute('aria-label',`${name}, sound ${sound}`);b.onclick=()=>document.getElementById('letter-detail').innerHTML=`<strong class="gurmukhi text-4xl text-amber-300">${ch}</strong><p><b>${name}</b> · Sound: ${sound}</p><p>Example: ${example}</p>`;grid.appendChild(b)})}
-        document.addEventListener('DOMContentLoaded',()=>{buildPainti();const saved=localStorage.getItem('gursikh-seva-done')==='true';const cb=document.getElementById('seva-done');if(cb){cb.checked=saved;document.getElementById('seva-status').textContent=saved?'Well done — your challenge is marked complete.':'';cb.addEventListener('change',()=>{localStorage.setItem('gursikh-seva-done',String(cb.checked));document.getElementById('seva-status').textContent=cb.checked?'Well done — your challenge is marked complete.':'Challenge unchecked.'})}const hash=location.hash.slice(1);if(TAB_IDS.includes(hash))switchTab(hash,false)});
+        document.addEventListener('DOMContentLoaded',()=>{const saved=localStorage.getItem('gursikh-seva-done')==='true';const cb=document.getElementById('seva-done');if(cb){cb.checked=saved;document.getElementById('seva-status').textContent=saved?'Well done — your challenge is marked complete.':'';cb.addEventListener('change',()=>{localStorage.setItem('gursikh-seva-done',String(cb.checked));document.getElementById('seva-status').textContent=cb.checked?'Well done — your challenge is marked complete.':'Challenge unchecked.'})}const hash=location.hash.slice(1);if(TAB_IDS.includes(hash))switchTab(hash,false)});
 
         function launchGame(gameKey) {
             currentActiveGame = gameKey;
@@ -651,45 +638,6 @@
             }
         }
 
-        // Audio & Chanting
-        let audioCtx = null, droneOsc1 = null, droneOsc2 = null, droneGain = null, isDronePlaying = false;
-        function toggleTanpuraDrone() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const btn = document.getElementById('drone-btn');
-            if (isDronePlaying) {
-                if (droneGain) droneGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
-                setTimeout(() => {
-                    if (droneOsc1) try{droneOsc1.stop();droneOsc1.disconnect();}catch(e){}
-                    if (droneOsc2) try{droneOsc2.stop();droneOsc2.disconnect();}catch(e){}
-                }, 200);
-                isDronePlaying = false;
-                btn.className = "bg-blue-900 hover:bg-blue-800 text-amber-300 font-bold px-4 py-2 rounded-xl text-xs border border-amber-500/40 cursor-pointer";
-                btn.innerText = "🎵 Toggle Drone";
-            } else {
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                droneOsc1 = audioCtx.createOscillator(); droneOsc2 = audioCtx.createOscillator(); droneGain = audioCtx.createGain();
-                droneOsc1.type = 'sine'; droneOsc1.frequency.setValueAtTime(130.81, audioCtx.currentTime);
-                droneOsc2.type = 'triangle'; droneOsc2.frequency.setValueAtTime(196.00, audioCtx.currentTime);
-                droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-                droneGain.gain.exponentialRampToValueAtTime(0.15, audioCtx.currentTime + 1);
-                droneOsc1.connect(droneGain); droneOsc2.connect(droneGain); droneGain.connect(audioCtx.destination);
-                droneOsc1.start(); droneOsc2.start();
-                isDronePlaying = true;
-                btn.className = "bg-amber-500 text-blue-950 font-bold px-4 py-2 rounded-xl text-xs shadow-lg shadow-amber-500/30 cursor-pointer";
-                btn.innerText = "⏹ Stop Drone";
-            }
-        }
-        function reciteCurrentBani() {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const title = document.getElementById('bani-title').innerText;
-                const bodyText = document.getElementById('bani-text-body').innerText;
-                const utterance = new SpeechSynthesisUtterance(`${title}. ${bodyText}`);
-                utterance.rate = 0.88; window.speechSynthesis.speak(utterance);
-            }
-        }
-        function stopRecitation() { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); }
-
         // Live Gurbani library: public BaniDB API, no API key or server required.
         const BANIDB = 'https://api.banidb.com/v2';
         let baniCatalog = {};
@@ -873,7 +821,6 @@
         }
         function showNextPractice() { if (!learnerVerses.length) return; learnerIndex = (learnerIndex + 1) % learnerVerses.length; renderLearnerVerse(); }
         function revealPracticeMeaning() { const el = document.getElementById('learner-meaning'); el.classList.toggle('blur-sm'); }
-        function speakLearnerLine() { const text = `${document.getElementById('learner-gurmukhi').textContent}. ${document.getElementById('learner-translit').textContent}`; if ('speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = .78; speechSynthesis.speak(u); } }
 
         async function loadDailyHukam() {
             const status = document.getElementById('hukam-status');
@@ -998,3 +945,28 @@
         changeEdition('sgpc');
         changeSamprdai();
         initGurbaniLibrary();
+        loadDailyHukam();
+
+
+    </script>
+
+    <script>
+      // Installable app support. The browser decides whether installation is available.
+      let installPromptEvent = null;
+      const installButton = document.getElementById('install-app');
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault(); installPromptEvent = event; installButton.hidden = false;
+      });
+      installButton?.addEventListener('click', async () => {
+        if (!installPromptEvent) return;
+        installPromptEvent.prompt();
+        await installPromptEvent.userChoice;
+        installPromptEvent = null; installButton.hidden = true;
+      });
+      window.addEventListener('appinstalled', () => { installButton.hidden = true; installPromptEvent = null; });
+      if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Offline support could not start:', err)));
+      }
+    </script>
+</body>
+</html>
