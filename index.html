@@ -25,6 +25,7 @@
     </style>
 <style>
 :root{--gold:#f4c65e;--ink:#07162f}*{scroll-behavior:smooth}body{font-size:16px;padding-bottom:env(safe-area-inset-bottom)}.skip-link{position:absolute;left:-9999px;top:8px;background:#fff;color:#07162f;padding:10px;z-index:100}.skip-link:focus{left:8px}.nav-btn{padding:.55rem .8rem;border-radius:.7rem;font-size:.83rem;font-weight:700;white-space:nowrap;color:#fde7a2}.nav-btn[aria-selected="true"]{background:#f4c65e;color:#07162f}.nav-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}.section-panel{background:#0f1d35;border:1px solid #9a762f66;border-radius:1.4rem;padding:clamp(1rem,3vw,2rem)}.section-heading{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800;color:#f4c65e}.eyebrow{color:#f4c65e;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:800}.letter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px;margin-top:1rem}.letter-btn{font-family:'Noto Sans Gurmukhi',sans-serif;font-size:1.7rem;background:#172b4b;border:1px solid #d9ad4b66;border-radius:12px;padding:10px;color:#fff}.letter-btn:hover,.letter-btn:focus{background:#f4c65e;color:#07162f}.letter-detail,.info-tile,.media-card{background:#142642;border:1px solid #d9ad4b55;border-radius:14px;padding:1rem}.letter-detail{margin-top:1rem;min-height:80px}.info-tile{display:flex;flex-direction:column;gap:.4rem}.info-tile b{font-size:2rem;color:#f4c65e}.info-tile span{font-size:.8rem;color:#cbd5e1}.timeline{border-left:2px solid #d9ad4b;padding-left:1rem;display:grid;gap:.7rem}.timeline details{background:#142642;padding:1rem;border-radius:12px}.timeline summary,details summary{cursor:pointer;color:#f4c65e;font-weight:700}.timeline p,details p{color:#cbd5e1;margin-top:.6rem}.media-filter{background:#1d3557;color:#ffe5a0;padding:.5rem .9rem;border-radius:999px;font-weight:700}.media-filter:focus,.media-filter:hover{background:#f4c65e;color:#07162f}.media-link{display:inline-block;color:#f4c65e;font-weight:700;text-decoration:underline}.large-text{font-size:1.18rem}.night-mode{filter:brightness(.78)}body.large-text{font-size:18px}body.extra-large-text{font-size:20px}body.high-contrast{background:#000!important;color:#fff!important}body.high-contrast .section-panel,body.high-contrast .media-card{background:#111!important;border-color:#fff!important}.game-feedback{min-height:2rem;color:#f4c65e;font-weight:700;text-align:center}.install-hint{font-size:.8rem;color:#fde7a2}@media(max-width:640px){header nav{width:100%;order:3;padding-bottom:calc(.35rem + env(safe-area-inset-bottom));scrollbar-width:thin}.nav-btn{font-size:.76rem;padding:.55rem .7rem}main{padding-left:.75rem!important;padding-right:.75rem!important}.game-container{max-width:100%;overflow:hidden}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+ .app-card{background:linear-gradient(145deg,#142b4b,#0d1b31);border:1px solid #d9ad4b55;border-radius:1.2rem;padding:1.1rem;box-shadow:0 12px 32px #0003}.app-card:focus-within,.app-card:hover{border-color:#f4c65e}.section-panel{box-shadow:0 14px 36px #0002}.nav-btn{transition:background .18s ease,color .18s ease}.media-card{min-width:0}.media-card[hidden]{display:none!important}#wordsearch-grid button{min-width:0;touch-action:manipulation}@media(max-width:640px){header>div{gap:.65rem}.section-panel{border-radius:1rem}.game-container{min-height:440px}.nav-btn{flex-shrink:0}}
 </style>
 
 </head>
@@ -77,7 +78,7 @@
     <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6">
 
         <!-- TAB 1: HOME -->
-        <section id="tab-home" class="space-y-8">
+        <section id="tab-home" class="space-y-8" role="tabpanel" aria-labelledby="nav-home" tabindex="0">
             <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-blue-900 via-indigo-900 to-blue-950 p-8 sm:p-12 border-2 border-amber-500/40 shadow-2xl">
                 <div class="relative z-10 max-w-2xl space-y-4">
                     <span class="bg-amber-500/20 text-amber-300 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-amber-500/30">Sat Sri Akal! 🙏</span>
@@ -90,6 +91,16 @@
                         <button onclick="switchTab('gutka')" class="bg-blue-800 hover:bg-blue-700 text-amber-300 font-bold px-6 py-3 rounded-xl border border-amber-500/40 cursor-pointer">Read Sundar Gutka 📖</button>
                     </div>
                 </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="switchTab('learner')" class="section-panel text-left hover:border-amber-400 transition"><span class="text-3xl">📖</span><h3 class="text-lg font-bold text-amber-300 mt-2">Gurbani Learner</h3><p class="text-sm text-slate-300 mt-1">Explore Gurbani with Gurmukhi, transliteration and available translations.</p></button>
+                <button onclick="switchTab('hukam')" class="section-panel text-left hover:border-amber-400 transition"><span class="text-3xl">🌅</span><h3 class="text-lg font-bold text-amber-300 mt-2">Daily Hukamnama</h3><p class="text-sm text-slate-300 mt-1">Read the daily Hukamnama and reflect on its teaching.</p></button>
+                <button onclick="switchTab('history')" class="section-panel text-left hover:border-amber-400 transition"><span class="text-3xl">🏛️</span><h3 class="text-lg font-bold text-amber-300 mt-2">Sikh History</h3><p class="text-sm text-slate-300 mt-1">Discover the Gurus and important events in Sikh history.</p></button>
+                <button onclick="switchTab('games')" class="section-panel text-left hover:border-amber-400 transition"><span class="text-3xl">🧩</span><h3 class="text-lg font-bold text-amber-300 mt-2">Puzzles & Quizzes</h3><p class="text-sm text-slate-300 mt-1">Play, learn and earn stars with fun challenges.</p></button>
+            </div>
+            <div class="section-panel flex flex-wrap items-center justify-between gap-4">
+                <div><p class="eyebrow">A little kindness every day</p><h3 class="text-xl font-bold text-white">Make time for Seva</h3><p class="text-sm text-slate-300">Small acts of selfless service can make a meaningful difference.</p></div>
+                <button onclick="switchTab('values')" class="bg-amber-500 text-blue-950 font-bold px-5 py-3 rounded-xl">Today's Seva challenge</button>
             </div>
         </section>
 
@@ -107,9 +118,16 @@
                     <button onclick="launchGame('trivia')" id="gbtn-trivia" class="gbtn bg-slate-800 text-amber-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">Trivia Quest</button>
                     <button onclick="launchGame('memory')" id="gbtn-memory" class="gbtn bg-slate-800 text-amber-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">Memory Match</button>
                     <button onclick="launchGame('scramble')" id="gbtn-scramble" class="gbtn bg-slate-800 text-amber-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">Sikhi Word Scramble</button>
+                    <button onclick="launchGame('wordsearch')" id="gbtn-wordsearch" class="gbtn bg-slate-800 text-amber-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer">Word Search</button>
                 </div>
             </div>
 
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="info-tile"><span>Stars earned</span><b id="game-total-stars">150</b></div>
+                <div class="info-tile"><span>Best quiz score</span><b id="game-best-score">0/5</b></div>
+                <div class="info-tile"><span>Quiz streak</span><b id="game-streak">0</b></div>
+                <div class="info-tile"><span>Games available</span><b>7</b></div>
+            </div>
             <div class="relative bg-slate-900 border-2 border-slate-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col items-center justify-center min-h-[480px]">
                 <!-- Blaster -->
                 <div id="game-blaster" class="game-container w-full h-[480px] relative flex flex-col items-center justify-center bg-gradient-to-b from-blue-950 to-slate-950">
@@ -178,6 +196,18 @@
                         <button onclick="checkScramble()" class="bg-amber-500 text-blue-950 font-bold px-6 py-3 rounded-xl">Check answer</button>
                         <p id="scramble-feedback" class="text-emerald-400 font-bold min-h-6"></p>
                         <button onclick="nextScramble()" class="bg-blue-900 text-amber-300 px-5 py-2 rounded-xl">Next word</button>
+                    </div>
+                </div>
+
+                <!-- Word Search -->
+                <div id="game-wordsearch" class="game-container hidden w-full min-h-[480px] relative flex flex-col items-center justify-center bg-slate-950 p-5">
+                    <div class="max-w-xl w-full space-y-4 text-center">
+                        <h3 class="text-2xl font-bold text-amber-300">Sikhi Word Search</h3>
+                        <p class="text-slate-300 text-sm">Find the three words hidden across the grid. Select each letter in order.</p>
+                        <div class="flex flex-wrap justify-center gap-2 text-sm" id="wordsearch-list"><span class="rounded-lg bg-blue-900 px-3 py-2">SEVA</span><span class="rounded-lg bg-blue-900 px-3 py-2">SIMRAN</span><span class="rounded-lg bg-blue-900 px-3 py-2">LANGAR</span></div>
+                        <div id="wordsearch-grid" class="grid grid-cols-8 gap-1 max-w-sm mx-auto" aria-label="Word search letter grid"></div>
+                        <p id="wordsearch-feedback" class="game-feedback" aria-live="polite">Select letters in order to find a word.</p>
+                        <button onclick="initWordSearch()" class="bg-blue-900 text-amber-300 font-bold px-5 py-2 rounded-xl">New puzzle</button>
                     </div>
                 </div>
 
@@ -330,12 +360,22 @@
         let stars = Number.parseInt(localStorage.getItem(STAR_STORAGE_KEY) || '150', 10);
         if (!Number.isFinite(stars) || stars < 0) stars = 150;
         document.getElementById('star-count').innerText = stars;
+        const updateGameStats = () => {
+            const total = document.getElementById('game-total-stars');
+            const best = document.getElementById('game-best-score');
+            const streak = document.getElementById('game-streak');
+            if (total) total.textContent = stars;
+            if (best) best.textContent = (localStorage.getItem('gursikh-trivia-best') || '0') + '/' + (typeof triviaQuestions !== 'undefined' ? triviaQuestions.length : 5);
+            if (streak) streak.textContent = localStorage.getItem('gursikh-trivia-streak') || '0';
+        };
+        updateGameStats();
         let currentActiveGame = 'blaster';
 
         function updateStars(amount) {
             stars += amount;
             document.getElementById('star-count').innerText = stars;
             try { localStorage.setItem(STAR_STORAGE_KEY, String(stars)); } catch (error) { console.warn('Could not save stars:', error); }
+            updateGameStats();
         }
 
         const TAB_IDS = ['home','learner','gutka','hukam','games','history','media','ai','values'];
@@ -355,7 +395,7 @@
 
         function launchGame(gameKey) {
             currentActiveGame = gameKey;
-            ['blaster', 'runner3d', 'wordcatch', 'trivia', 'memory', 'scramble'].forEach(g => {
+            ['blaster', 'runner3d', 'wordcatch', 'trivia', 'memory', 'scramble', 'wordsearch'].forEach(g => {
                 document.getElementById(`game-${g}`).classList.add('hidden');
                 const btn = document.getElementById(`gbtn-${g}`);
                 if(btn) btn.className = "gbtn bg-slate-800 text-amber-300 hover:bg-slate-700 font-bold px-4 py-2 rounded-xl text-sm cursor-pointer";
@@ -367,6 +407,7 @@
             if(gameKey === 'trivia') initTrivia();
             if(gameKey === 'memory') initMemory();
             if(gameKey === 'scramble') nextScramble();
+            if(gameKey === 'wordsearch') initWordSearch();
         }
 
         // Blaster Game
@@ -557,6 +598,7 @@
                     </div>`;
                 if (triviaScore > triviaBest) { triviaBest = triviaScore; localStorage.setItem('gursikh-trivia-best', String(triviaBest)); }
                 localStorage.setItem('gursikh-trivia-streak', String(triviaStreak));
+                updateGameStats();
                 if (!window._triviaRewarded) { updateStars(20); window._triviaRewarded = true; }
                 return;
             }
@@ -594,13 +636,14 @@
             const thisRound = Date.now(); grid.dataset.round = String(thisRound);
             grid.innerHTML = '';
             document.getElementById('memory-pairs').innerText = '0';
-            let flipped = [], matched = 0, memoryRound = 0;
+            let flipped = [], matched = 0, memoryMoves = 0;
             ['ੴ', 'ੴ', 'ਖੰਡਾ', 'ਖੰਡਾ', 'ੳ', 'ੳ', 'ਅ', 'ਅ'].sort(() => Math.random() - 0.5).forEach((sym) => {
                 const card = document.createElement('div');
                 card.className = "h-16 bg-blue-900 border border-amber-500/30 rounded-xl flex items-center justify-center text-xl font-bold text-amber-300 cursor-pointer gurmukhi";
                 card.innerText = '📿'; card.dataset.sym = sym; card.dataset.matched = "false";
                 card.onclick = () => {
                     if(card.dataset.matched === "true" || flipped.includes(card) || flipped.length >= 2) return;
+                    memoryMoves++;
                     card.innerText = sym; card.classList.add('bg-amber-500', 'text-blue-950');
                     flipped.push(card);
                     if(flipped.length === 2) {
@@ -609,7 +652,7 @@
                             c1.dataset.matched = "true"; c2.dataset.matched = "true";
                             matched++; document.getElementById('memory-pairs').innerText = matched;
                             updateStars(10); flipped = [];
-                            if (matched === 4) { const done=document.createElement('p'); done.className='game-feedback col-span-4'; done.setAttribute('aria-live','polite'); done.textContent='All pairs matched — excellent work!'; grid.appendChild(done); }
+                            if (matched === 4) { const done=document.createElement('p'); done.className='game-feedback col-span-4'; done.setAttribute('aria-live','polite'); done.textContent='Puzzle complete! You found all four pairs in ' + memoryMoves + ' moves. Excellent work!'; grid.appendChild(done); updateStars(20); }
                         } else {
                             setTimeout(() => {
                                 if (grid.dataset.round !== String(thisRound)) return;
@@ -623,6 +666,49 @@
                 };
                 grid.appendChild(card);
             });
+        }
+
+        // Word search puzzle: a small, fixed-direction puzzle with selectable letters.
+        const wordSearchRows = ['SEVAXYZQ','QSIMRANX','LANGARPQ','ABCDWXYZ','KHALSAQW','XYZABCDE','GURUXYZQ','ABCDEXYZ'];
+        let wordSearchSelection = [];
+        let wordSearchFound = [];
+        function initWordSearch() {
+            wordSearchSelection = []; wordSearchFound = [];
+            const grid = document.getElementById('wordsearch-grid');
+            grid.innerHTML = '';
+            document.getElementById('wordsearch-feedback').textContent = 'Find SEVA, SIMRAN and LANGAR. Select letters in order.';
+            const words = document.getElementById('wordsearch-list');
+            words.innerHTML = ['SEVA','SIMRAN','LANGAR'].map(w => '<span data-word="'+w+'" class="rounded-lg bg-blue-900 px-3 py-2">'+w+'</span>').join('');
+            wordSearchRows.forEach((row, r) => [...row].forEach((letter, c) => {
+                const btn = document.createElement('button');
+                btn.type = 'button'; btn.textContent = letter;
+                btn.className = 'aspect-square rounded-md bg-blue-900 border border-amber-500/30 text-amber-200 font-extrabold text-sm sm:text-base';
+                btn.dataset.row = r; btn.dataset.col = c;
+                btn.addEventListener('click', () => selectWordSearchLetter(btn));
+                grid.appendChild(btn);
+            }));
+        }
+        function selectWordSearchLetter(btn) {
+            if (btn.dataset.found === 'true') return;
+            wordSearchSelection.push(btn);
+            btn.classList.add('bg-amber-500','text-blue-950');
+            const word = wordSearchSelection.map(x => x.textContent).join('');
+            const targets = ['SEVA','SIMRAN','LANGAR'];
+            if (targets.includes(word) && !wordSearchFound.includes(word)) {
+                wordSearchFound.push(word);
+                wordSearchSelection.forEach(x => { x.dataset.found='true'; x.classList.remove('bg-amber-500'); x.classList.add('bg-emerald-700','text-white'); });
+                const label = document.querySelector('[data-word="'+word+'"]');
+                if (label) { label.classList.remove('bg-blue-900'); label.classList.add('bg-emerald-800'); label.textContent = '✓ '+word; }
+                wordSearchSelection = [];
+                updateStars(10);
+                document.getElementById('wordsearch-feedback').textContent = wordSearchFound.length === 3 ? 'You found every word — puzzle complete! +10 stars for each word.' : 'Found '+word+'! Keep going.';
+            } else if (!targets.some(w => w.startsWith(word))) {
+                wordSearchSelection.forEach(x => x.classList.remove('bg-amber-500','text-blue-950'));
+                wordSearchSelection = [];
+                document.getElementById('wordsearch-feedback').textContent = 'That sequence is not one of the words. Try another.';
+            } else {
+                document.getElementById('wordsearch-feedback').textContent = word;
+            }
         }
 
         // Sikhi Word Scramble
@@ -647,6 +733,7 @@
             document.getElementById('scramble-letters').textContent = letters.join('  ');
             document.getElementById('scramble-hint').textContent = `Hint: ${activeScramble.hint}`;
             document.getElementById('scramble-answer').value = '';
+            document.getElementById('scramble-answer').disabled = false;
             document.getElementById('scramble-feedback').textContent = '';
         }
         function checkScramble() {
@@ -656,6 +743,7 @@
             if (answer === activeScramble.word) {
                 feedback.textContent = 'Correct! Waheguru Ji! +10 stars';
                 updateStars(10);
+                document.getElementById('scramble-answer').disabled = true;
             } else {
                 feedback.textContent = 'Not quite — try again!';
             }
