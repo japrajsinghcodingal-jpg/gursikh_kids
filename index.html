@@ -368,7 +368,6 @@
             if (best) best.textContent = (localStorage.getItem('gursikh-trivia-best') || '0') + '/' + (typeof triviaQuestions !== 'undefined' ? triviaQuestions.length : 5);
             if (streak) streak.textContent = localStorage.getItem('gursikh-trivia-streak') || '0';
         };
-        updateGameStats();
         let currentActiveGame = 'blaster';
 
         function updateStars(amount) {
@@ -391,7 +390,7 @@
         }
         document.querySelectorAll('[role=tab]').forEach((tab, index, tabs) => tab.addEventListener('keydown', event => { if (!['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return; event.preventDefault(); let next=index; if(event.key==='ArrowRight') next=(index+1)%tabs.length; if(event.key==='ArrowLeft') next=(index-1+tabs.length)%tabs.length; if(event.key==='Home') next=0; if(event.key==='End') next=tabs.length-1; tabs[next].focus(); tabs[next].click(); }));
         function filterMedia(kind){document.querySelectorAll('[data-media]').forEach(card=>card.hidden=kind!=='all'&&card.dataset.media!==kind)}
-        document.addEventListener('DOMContentLoaded',()=>{const saved=localStorage.getItem('gursikh-seva-done')==='true';const cb=document.getElementById('seva-done');if(cb){cb.checked=saved;document.getElementById('seva-status').textContent=saved?'Well done — your challenge is marked complete.':'';cb.addEventListener('change',()=>{localStorage.setItem('gursikh-seva-done',String(cb.checked));document.getElementById('seva-status').textContent=cb.checked?'Well done — your challenge is marked complete.':'Challenge unchecked.'})}const hash=location.hash.slice(1);if(TAB_IDS.includes(hash))switchTab(hash,false)});
+        document.addEventListener('DOMContentLoaded',()=>{updateGameStats();const saved=localStorage.getItem('gursikh-seva-done')==='true';const cb=document.getElementById('seva-done');if(cb){cb.checked=saved;document.getElementById('seva-status').textContent=saved?'Well done — your challenge is marked complete.':'';cb.addEventListener('change',()=>{localStorage.setItem('gursikh-seva-done',String(cb.checked));document.getElementById('seva-status').textContent=cb.checked?'Well done — your challenge is marked complete.':'Challenge unchecked.'})}const hash=location.hash.slice(1);if(TAB_IDS.includes(hash))switchTab(hash,false)});
 
         function launchGame(gameKey) {
             currentActiveGame = gameKey;
