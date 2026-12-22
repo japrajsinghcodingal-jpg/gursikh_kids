@@ -327,13 +327,13 @@
                         <h2 class="text-2xl font-bold text-amber-300">Seva AI Buddy</h2>
                         <p class="text-slate-400 text-sm">Ask anything about Sikh history, Gurbani meanings, or Nitnem!</p>
                     </div>
-                    <span class="bg-emerald-500/15 text-emerald-300 text-xs px-3 py-1 rounded-full border border-emerald-500/30 font-bold">Works without an API key</span>
+                    <span class="bg-emerald-500/15 text-emerald-300 text-xs px-3 py-1 rounded-full border border-emerald-500/30 font-bold">Live AI · Secure API</span>
                 </div>
                 <div id="ai-chat-history" class="flex-1 overflow-y-auto space-y-4 pr-2">
                     <div class="flex items-start gap-3">
                         <div class="w-8 h-8 rounded-full bg-amber-500 text-blue-950 font-bold flex items-center justify-center shrink-0">AI</div>
                         <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl text-slate-200 text-sm max-w-lg">
-                            Sat Sri Akal! 🙏 I am the Seva Learning Buddy. Ask about the Five Ks, the Ten Gurus, Nitnem, or how to use the Gurbani Learner. I use prepared learning notes, not a live AI model.
+                            Sat Sri Akal! I am Seva AI Buddy. I can help you explore Sikh history, Sikh values, Gurmukhi and Gurbani. I am powered by a live AI service. For important Gurbani interpretations or historical details, please check a trusted source or ask a knowledgeable teacher.
                         </div>
                     </div>
                 </div>
@@ -990,28 +990,32 @@
         }
 
         // Seva AI: sends questions securely to the Cloudflare Worker.
+        // Seva AI conversation history is kept only for this open page session.
+        const sevaConversation = [];
+        const SEVA_AI_ENDPOINT = 'https://gursikh-kids-ai.japrajsingh-codingal.workers.dev/';
+        const SEVA_AI_SYSTEM_PROMPT = `You are Seva AI Buddy inside GurSikh Kids, a respectful, child-friendly Sikh learning website.
+Answer in clear, age-appropriate language. Be respectful when referring to Sri Guru Granth Sahib Ji Maharaj, the Sikh Gurus, the Sahibzade and Sikh traditions.
+Help with Sikh history, Sikh values, Gurmukhi, Gurbani study and general learning. Never invent Gurbani quotations, Ang numbers, historical citations or translations. If unsure, say so and recommend checking a trusted source or asking a knowledgeable Sikh teacher/Granthi.
+Distinguish historical evidence from differing traditional accounts. Do not present yourself as a religious authority. Do not ask children for personal information, passwords, contact details or location. Keep answers concise and encouraging.`;
+
         async function sendAiMessage() {
             const input = document.getElementById('ai-input');
             const history = document.getElementById('ai-chat-history');
             const question = input.value.trim();
-            if (!question) return;
+            if (!question || input.disabled) return;
 
             input.value = '';
             input.disabled = true;
 
             const addBubble = (message, isUser) => {
                 const row = document.createElement('div');
-                row.className = isUser
-                    ? 'flex items-start justify-end gap-3'
-                    : 'flex items-start gap-3';
-
+                row.className = isUser ? 'flex items-start justify-end gap-3' : 'flex items-start gap-3';
                 if (!isUser) {
                     const avatar = document.createElement('div');
                     avatar.className = 'w-8 h-8 rounded-full bg-amber-500 text-blue-950 font-bold flex items-center justify-center shrink-0';
                     avatar.textContent = 'S';
                     row.appendChild(avatar);
                 }
-
                 const bubble = document.createElement('div');
                 bubble.className = isUser
                     ? 'bg-blue-900 p-4 rounded-2xl text-slate-100 text-sm max-w-lg'
@@ -1024,28 +1028,41 @@
             };
 
             addBubble(question, true);
-            const replyBubble = addBubble('Seva AI is thinking...', false);
+            const replyBubble = addBubble('Seva AI is thinking…', false);
+            sevaConversation.push({ role: 'user', content: question });
 
             try {
-                const response = await fetch(
-                    'https://gursikh-kids-ai.japrajsingh-codingal.workers.dev/',
-                    {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            messages: [{ role: 'user', content: question }]
-                        })
-                    }
-                );
-
-                const data = await response.json();
+                const response = await fetch(SEVA_AI_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        messages: [
+                            { role: 'system', content: SEVA_AI_SYSTEM_PROMPT },
+                            ...sevaConversation.slice(-12)
+                        ]
+                    })
+                });
+                let data = {};
+                try { data = await response.json(); }
+                catch (_) { throw new Error('The AI service returned an unreadable response.'); }
                 if (!response.ok) {
-                    throw new Error(data.error || 'The AI service returned an error.');
+                    const detail = typeof data.error === 'string' ? data.error : 'The AI service returned an error.';
+                    throw new Error(detail);
                 }
-                replyBubble.textContent = data.reply || 'Sorry, I could not answer that.';
+                const answer = typeof data.reply === 'string' && data.reply.trim()
+                    ? data.reply.trim()
+                    : 'I could not form an answer just now. Please try again.';
+                replyBubble.textContent = answer;
+                sevaConversation.push({ role: 'assistant', content: answer });
+                // Keep the conversation short so requests stay within the service limits.
+                if (sevaConversation.length > 12) sevaConversation.splice(0, sevaConversation.length - 12);
             } catch (error) {
                 console.error('Seva AI error:', error);
-                replyBubble.textContent = 'Sorry, Seva AI could not connect. Please try again.';
+                // Remove the failed question from the conversation so it is not resent as context.
+                if (sevaConversation[sevaConversation.length - 1]?.role === 'user') sevaConversation.pop();
+                replyBubble.textContent = error.message.includes('Failed to fetch')
+                    ? 'I could not reach the AI service. Please check your connection and try again.'
+                    : 'Seva AI could not answer just now: ' + error.message;
             } finally {
                 input.disabled = false;
                 input.focus();
